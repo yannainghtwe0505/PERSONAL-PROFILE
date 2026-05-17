@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <rect width="800" height="500" fill="#0b1220"/>
+  <rect x="60" y="80" width="680" height="340" rx="24" fill="#ff9900" opacity="0.18"/>
+  <text x="80" y="170" fill="#e2e8f0" font-size="36" font-family="Arial">AWS Learning Lab</text>
+</svg>
