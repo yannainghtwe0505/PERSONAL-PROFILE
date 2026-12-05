@@ -2,6 +2,8 @@
 
 import { useMemo, useState } from "react";
 import Image from "next/image";
+
+import { withBase } from "@/lib/base-path";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ExternalLink } from "lucide-react";
@@ -71,7 +73,7 @@ export function ProjectsSection() {
             >
               <div className="relative h-44 overflow-hidden border-b border-border bg-gradient-to-br from-brand-500/20 to-accent/20">
                 <Image
-                  src={project.image}
+                  src={withBase(project.image)}
                   alt={project.title}
                   fill
                   unoptimized={project.image.endsWith(".svg")}

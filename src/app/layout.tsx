@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Providers } from "@/components/providers";
+import { withBase } from "@/lib/base-path";
 import { siteConfig } from "@/lib/data/site";
 import { en } from "@/lib/i18n/en";
 import "./globals.css";
@@ -39,17 +40,17 @@ export const metadata: Metadata = {
     siteName: siteConfig.name,
     title: `${siteConfig.name} | ${en.site.title}`,
     description: en.site.tagline,
-    images: [{ url: "/og-image.svg", width: 1200, height: 630, alt: siteConfig.name }],
+    images: [{ url: withBase("/og-image.svg"), width: 1200, height: 630, alt: siteConfig.name }],
   },
   twitter: {
     card: "summary_large_image",
     title: `${siteConfig.name} | ${en.site.title}`,
     description: en.site.tagline,
-    images: ["/og-image.svg"],
+    images: [withBase("/og-image.svg")],
   },
   robots: { index: true, follow: true },
   icons: {
-    icon: "/favicon.svg",
+    icon: withBase("/favicon.svg"),
   },
 };
 

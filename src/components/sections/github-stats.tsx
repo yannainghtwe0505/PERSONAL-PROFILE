@@ -1,7 +1,7 @@
 "use client";
-
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { withBase } from "@/lib/base-path";
 import { Star } from "lucide-react";
 import { GithubIcon } from "@/components/icons/social";
 import { Badge } from "@/components/ui/badge";
@@ -20,7 +20,7 @@ export function GitHubStats() {
   const [repos, setRepos] = useState<GitHubRepo[]>([]);
 
   useEffect(() => {
-    fetch("/api/github")
+    fetch(withBase("/api/github"))
       .then((res) => (res.ok ? res.json() : { user: null, repos: [] }))
       .then((data: { user: GitHubUser | null; repos: GitHubRepo[] }) => {
         setUser(data.user);

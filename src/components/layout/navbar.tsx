@@ -30,12 +30,20 @@ export function Navbar() {
       )}
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 md:px-6">
+        <div className="flex items-center gap-3">
+        {/* Plain <a>: the MangByte dashboard is a different app on the same domain, outside /portfolio. */}
+        {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+        <a href="/" title="Back to MangByte" className="flex items-center gap-1.5 rounded-full border border-border px-2.5 py-1 text-xs text-muted transition hover:text-foreground">
+          <span className="flex h-4 w-4 items-center justify-center rounded bg-foreground text-[9px] font-bold text-background">M</span>
+          <span className="hidden md:inline">MangByte</span>
+        </a>
         <Link href="/" className="flex items-center gap-2 font-semibold">
           <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-brand-500 to-accent text-sm text-white">
             YN
           </span>
           <span className="hidden sm:inline">{siteConfig.name}</span>
         </Link>
+        </div>
 
         <nav className="hidden items-center gap-6 lg:flex">
           {dict.site.nav.slice(0, 7).map((item) => (

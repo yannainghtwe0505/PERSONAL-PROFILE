@@ -6,7 +6,7 @@ export const siteConfig = {
   github: "https://github.com/yannainghtwe0505/",
   githubUsername: "yannainghtwe0505",
   calendly: "https://calendly.com/yannainghtwe",
-  url: "https://yannainghtwe.dev",
+  url: "https://mangbyte.com/portfolio",
   techBadges: [
     "Java",
     "Spring Boot",
