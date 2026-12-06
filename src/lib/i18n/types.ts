@@ -104,7 +104,9 @@ export interface Dictionary {
   commandPalette: { searchPlaceholder: string };
   toasts: {
     waitlist: string;
+    waitlistAlready: string;
     contact: string;
+    failed: string;
   };
   github: {
     title: string;

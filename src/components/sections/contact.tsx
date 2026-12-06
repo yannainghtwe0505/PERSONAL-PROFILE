@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { toast } from "sonner";
-import { Mail, Calendar } from "lucide-react";
+import { Mail } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/icons/social";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { Button } from "@/components/ui/button";
@@ -11,14 +11,23 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { siteConfig } from "@/lib/data/site";
 import { useLocale } from "@/lib/i18n/locale-provider";
+import { sendToInbox } from "@/lib/send-inbox";
 
 export function ContactSection() {
   const { dict } = useLocale();
   const section = dict.sections.contact;
   const [form, setForm] = useState({ name: "", email: "", message: "" });
+  const [busy, setBusy] = useState(false);
 
-  const onSubmit = (e: React.FormEvent) => {
+  const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setBusy(true);
+    const res = await sendToInbox({ kind: "contact", ...form });
+    setBusy(false);
+    if (res.error) {
+      toast.error(res.error === "network" ? dict.toasts.failed : res.error);
+      return;
+    }
     toast.success(dict.toasts.contact);
     setForm({ name: "", email: "", message: "" });
   };
@@ -45,9 +54,6 @@ export function ContactSection() {
               <Link href={siteConfig.github} target="_blank" className="flex items-center gap-3 text-muted hover:text-foreground">
                 <GithubIcon className="h-4 w-4" /> GitHub
               </Link>
-              <Link href={siteConfig.calendly} target="_blank" className="flex items-center gap-3 text-muted hover:text-foreground">
-                <Calendar className="h-4 w-4" /> {dict.common.scheduleCall}
-              </Link>
             </div>
           </div>
 
@@ -72,7 +78,7 @@ export function ContactSection() {
                 onChange={(e) => setForm({ ...form, message: e.target.value })}
                 required
               />
-              <Button type="submit" size="lg">
+              <Button type="submit" size="lg" disabled={busy}>
                 {dict.common.sendMessage}
               </Button>
             </div>

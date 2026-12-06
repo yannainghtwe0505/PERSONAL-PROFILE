@@ -182,7 +182,9 @@ export const en: Dictionary = {
   },
   toasts: {
     waitlist: "You're on the waitlist! I'll notify you when courses launch.",
-    contact: "Message ready to send — connect your form provider to go live.",
+    waitlistAlready: "You're already on the waitlist. I'll let you know when courses launch.",
+    contact: "Thanks, your message is sent. I'll reply by email.",
+    failed: "Couldn't send. Check your connection and try again.",
   },
   github: {
     title: "GitHub Activity",

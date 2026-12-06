@@ -7,16 +7,25 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useLocale } from "@/lib/i18n/locale-provider";
+import { sendToInbox } from "@/lib/send-inbox";
 
 export function CoursesSection() {
   const { dict } = useLocale();
   const section = dict.sections.courses;
   const [email, setEmail] = useState("");
+  const [busy, setBusy] = useState(false);
 
-  const onSubmit = (e: React.FormEvent) => {
+  const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!email) return;
-    toast.success(dict.toasts.waitlist);
+    setBusy(true);
+    const res = await sendToInbox({ kind: "waitlist", email });
+    setBusy(false);
+    if (res.error) {
+      toast.error(res.error === "network" ? dict.toasts.failed : res.error);
+      return;
+    }
+    toast.success(res.already ? dict.toasts.waitlistAlready : dict.toasts.waitlist);
     setEmail("");
   };
 
@@ -63,7 +72,7 @@ export function CoursesSection() {
               required
             />
           </div>
-          <Button type="submit">{dict.common.notifyMe}</Button>
+          <Button type="submit" disabled={busy}>{dict.common.notifyMe}</Button>
         </form>
       </div>
     </section>
